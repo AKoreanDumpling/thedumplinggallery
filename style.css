@@ -7,9 +7,8 @@ body {
   padding: 0 20px;
   text-align: center;
   background-color: #1c1d30
-}
-p {
   color: #ebbccc
+}
 }
 #error-msg {
   color: #c62828;
