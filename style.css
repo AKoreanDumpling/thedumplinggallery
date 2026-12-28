@@ -1,11 +1,16 @@
+@import url('https://googleapis.com/css2');
+
 body {
-  font-family: sans-serif;
+  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   max-width: 900px;
   margin: 40px auto;
   padding: 0 20px;
   text-align: center;
+  background-color: #1c1d30
 }
-
+p {
+  color: #ebbccc
+}
 #error-msg {
   color: #c62828;
 }
@@ -21,5 +26,4 @@ body {
   width: 100%;
   height: 220px;
   object-fit: cover;
-  border-radius: 8px;
 }
