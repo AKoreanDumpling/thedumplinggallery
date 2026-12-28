@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="gate-screen">
+    <h1>Welcome to My Gallery</h1>
+    <p>Enter an access code to view your album:</p>
+    <input type="text" id="code-input" placeholder="A1B2C3" />
+    <button id="unlock-btn">Enter</button>
+    <p id="error-msg"></p>
+  </div>
+
+  <div id="gallery-screen" style="display: none;">
+    <h1 id="album-title">Your Album</h1>
+    <div id="photo-grid"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
