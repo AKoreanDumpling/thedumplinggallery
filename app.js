@@ -13,13 +13,13 @@ async function unlockAlbum() {
   errorMsg.textContent = "";
 
   if (!code) {
-    errorMsg.textContent = "Please enter an access code.";
+    errorMsg.textContent = "Please enter your access code.";
     codeInput.focus();
     return;
   }
 
   unlockBtn.disabled = true;
-  unlockBtn.textContent = "Checking...";
+  unlockBtn.textContent = "Trying to let you in";
 
   try {
     const response = await fetch(`${API_URL}/gallery/auth`, {
@@ -40,19 +40,19 @@ async function unlockAlbum() {
     errorMsg.textContent = "Could not connect to the gallery server.";
   } finally {
     unlockBtn.disabled = false;
-    unlockBtn.textContent = "Enter";
+    unlockBtn.textContent = "Let me in! (again!)";
   }
 }
 
 function renderGallery(code, images) {
   gateScreen.style.display = "none";
   galleryScreen.style.display = "block";
-  albumTitle.textContent = `Album (${code})`;
+  albumTitle.textContent = "Album";
   photoGrid.innerHTML = "";
 
   if (images.length === 0) {
     const emptyMsg = document.createElement("p");
-    emptyMsg.textContent = "No photos found in this album yet.";
+    emptyMsg.textContent = "No photos.";
     photoGrid.appendChild(emptyMsg);
     return;
   }
