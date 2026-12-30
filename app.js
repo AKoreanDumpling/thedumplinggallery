@@ -17,7 +17,11 @@ async function unlockAlbum() {
     codeInput.focus();
     return;
   }
-
+  errorMsg.hidden = false;
+ if (!errorMsg.classList.replace("danger", "warning")) {
+  errorMsg.classList.add("warning");
+}
+  errorMsg.hidden = true;
   unlockBtn.disabled = true;
   unlockBtn.textContent = "Trying to let you in";
 
@@ -31,6 +35,10 @@ async function unlockAlbum() {
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
+      if (!errorMsg.classList.replace("warning", "danger")) {
+  errorMsg.classList.add("danger");
+}
+      errorMsg.hidden = false;
       errorMsg.textContent = data.error || "Invalid access code. Try again.";
       return;
     }

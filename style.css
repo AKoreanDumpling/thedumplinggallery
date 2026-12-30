@@ -1,16 +1,91 @@
-@import url('https://googleapis.com/css2');
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/kelpui@1/css/kelp.css');
 
-body {
-  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 0 20px;
-  text-align: center;
-  background-color: #ebbccc;
-  color: #1c1d30;
+@layer kelp.theme {
+	:root {
+		--font-primary: "Source Serif 4", serif;
+		--font-secondary: "Source Sans 3", sans-serif;
+	}
+}
+@layer kelp.theme {
+
+	:where(:root) {
+
+		/* Color Palette */
+		--color-blue-base: #1c1d30;
+		--color-blue-hue: 280.97;
+		--color-blue-chroma: 0.36268216452507795;
+
+		--color-pink-base: #ebbccc;
+		--color-pink-hue: 356.05;
+		--color-pink-chroma: 0.677781149888311;
+
+	}
+
+	/* Light Theme (default) */
+	:where(:root),
+	.light {
+
+		/* Fills & Borders */
+		--color-primary-fill-muted: var(--color-pink-95);
+		--color-primary-fill-accent: var(--color-pink-90);
+		--color-primary-fill-vivid: var(--color-pink-50);
+		--color-primary-border-muted: var(--color-pink-90);
+		--color-primary-border-accent: var(--color-pink-80);
+		--color-primary-border-vivid: var(--color-pink-60);
+		--color-primary-on-muted: var(--color-pink-30);
+		--color-primary-on-accent: var(--color-pink-20);
+		--color-primary-on-vivid: white;
+		--color-primary-outline: var(--color-pink-50);
+		--color-secondary-fill-muted: var(--color-blue-95);
+		--color-secondary-fill-accent: var(--color-blue-90);
+		--color-secondary-fill-vivid: var(--color-blue-50);
+		--color-secondary-border-muted: var(--color-blue-90);
+		--color-secondary-border-accent: var(--color-blue-80);
+		--color-secondary-border-vivid: var(--color-blue-60);
+		--color-secondary-on-muted: var(--color-blue-30);
+		--color-secondary-on-accent: var(--color-blue-20);
+		--color-secondary-on-vivid: white;
+		--color-secondary-outline: var(--color-blue-50);
+
+		/* Links & Focus */
+		--color-text-link: var(--color-gray-50);
+		--color-text-link-hover: var(--color-gray-40);
+		--color-checked: var(--color-gray-50);
+		--focus-ring-color: var(--color-gray-50);
+
+	}
+
+	/* Dark Theme */
+	.dark {
+
+		/* Fills & Borders */
+		--color-primary-fill-muted: var(--color-pink-20);
+		--color-primary-fill-accent: var(--color-pink-30);
+		--color-primary-border-muted: var(--color-pink-30);
+		--color-primary-border-accent: var(--color-pink-40);
+		--color-primary-on-muted: var(--color-pink-95);
+		--color-primary-on-accent: var(--color-pink-95);
+		--color-primary-outline: var(--color-pink-70);
+		--color-secondary-fill-muted: var(--color-blue-20);
+		--color-secondary-fill-accent: var(--color-blue-30);
+		--color-secondary-border-muted: var(--color-blue-30);
+		--color-secondary-border-accent: var(--color-blue-40);
+		--color-secondary-on-muted: var(--color-blue-95);
+		--color-secondary-on-accent: var(--color-blue-95);
+		--color-secondary-outline: var(--color-blue-70);
+
+		/* Links & Focus */
+		--color-text-link: var(--color-gray-70);
+		--color-text-link-hover: var(--color-gray-80);
+		--color-checked: var(--color-gray-60);
+		--focus-ring-color: var(--color-gray-60);
+
+	}
+
 }
 
-}
+
 #error-msg {
   color: #c62828;
 }
@@ -26,16 +101,4 @@ body {
   width: 100%;
   height: 220px;
   object-fit: cover;
-}
-
-button,
-input[type="button"],
-input[type="submit"],
-input[type="reset"],
-input[type="password"],
-{
-  background-color: #ebbccc; /* Button fill color */
-  color: #1c1d30;            /* Button text color */
-  border: none;              /* Removes default browser border */
-  cursor: pointer;           /* Shows hand cursor on hover */
 }

@@ -1,18 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/kelpui@1/css/kelp.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/kelpui@1/js/kelp.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Dumpling Gallery</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="gate-screen">
+  <div id="gate-screen" class="container-s secondary">
     <h1>Welcome to The Dumpling Gallery</h1>
-    <p>Enter an access code:</p>
-    <input type="password" id="code-input" placeholder="A1B2C3" />
+    
+    <kelp-toggle-pw>
+      <label for="password">Enter your Access Code:</label>
+      <div class="sidecar-end align-center gap-0">
+      <input type="password" id="code-input" name="password" />
+      <button toggle>
+		<span is-hidden>Show</span>
+		<span is-visible>Hide</span>
+	</button></div>
+    </kelp-toggle-pw>
     <button id="unlock-btn">Let me in!</button>
-    <p id="error-msg"></p>
+    <div hidden id="error-msg" class="callout"></div>
   </div>
 
   <div id="gallery-screen" style="display: none;">
